@@ -42,7 +42,7 @@ export default function Home() {
       setIsSearching(true);
       addRecentSearch(trimmedQuery);
       trackSearch(trimmedQuery, 'user');
-      router.push(`/user/${encodeURIComponent(trimmedQuery)}`);
+      router.push(`/profile?u=${encodeURIComponent(trimmedQuery)}`);
     }
   }, [searchQuery, router]);
 
@@ -53,7 +53,7 @@ export default function Home() {
   const handleRecentClick = (username: string) => {
     setIsSearching(true);
     addRecentSearch(username);
-    router.push(`/user/${encodeURIComponent(username)}`);
+    router.push(`/profile?u=${encodeURIComponent(username)}`);
   };
 
   const handleClearRecent = () => {

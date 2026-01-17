@@ -1,6 +1,6 @@
 'use client';
 
-import { useParams, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import useSWR from 'swr';
 import {
   MapPin,
@@ -20,7 +20,6 @@ import {
   AlertCircle,
   RefreshCw,
   Terminal,
-  FileCode,
   Activity,
   BarChart3,
   Zap,
@@ -49,10 +48,12 @@ import { addRecentSearch } from '@/lib/recent-searches';
 import { cn } from '@/lib/utils';
 import { trackProfileView, trackVisit } from '@/lib/analytics';
 
-export default function UserProfile() {
-  const params = useParams();
+interface UserProfileClientProps {
+  username: string;
+}
+
+export default function UserProfileClient({ username }: UserProfileClientProps) {
   const router = useRouter();
-  const username = params.username as string;
   const [repoFilter, setRepoFilter] = useState<'all' | 'stars' | 'recent'>('all');
   const [showAllRepos, setShowAllRepos] = useState(false);
   const [copied, setCopied] = useState(false);

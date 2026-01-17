@@ -27,7 +27,7 @@ export default function SocialCard({ user, repos, languageStats, analytics }: So
     .slice(0, 4);
 
   const shareUrl = typeof window !== 'undefined'
-    ? `${window.location.origin}/user/${user.login}`
+    ? `${window.location.origin}/profile?u=${user.login}`
     : '';
 
   const shareText = `Check out ${user.name || user.login}'s developer profile on DevSheet! ${totalStars} stars across ${user.public_repos} repos.`;

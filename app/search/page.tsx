@@ -226,7 +226,7 @@ function SearchContent() {
             {usersData.map(({ user, topLanguages, totalStars }, index) => (
               <button
                 key={user.id}
-                onClick={() => router.push(`/user/${encodeURIComponent(user.login)}`)}
+                onClick={() => router.push(`/profile?u=${encodeURIComponent(user.login)}`)}
                 className="card p-4 text-left group card-glow"
                 style={{ transitionDelay: `${index * 30}ms` }}
               >
