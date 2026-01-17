@@ -2,10 +2,16 @@ import { GitHubUser, GitHubRepo, SearchResults, LanguageStats } from './github-t
 
 const GITHUB_API = 'https://api.github.com';
 
-// Get stored token from localStorage
+// Get stored token from localStorage or env
 const getAuthHeaders = (): HeadersInit => {
-  if (typeof window === 'undefined') return {};
+  // First check env variable
+  const envToken = process.env.NEXT_PUBLIC_GITHUB_TOKEN;
+  if (envToken) {
+    return { Authorization: `Bearer ${envToken}` };
+  }
 
+  // Then check localStorage (user-provided token)
+  if (typeof window === 'undefined') return {};
   const token = localStorage.getItem('devsheet_github_token');
   if (token) {
     return { Authorization: `Bearer ${token}` };
